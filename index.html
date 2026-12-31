@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Surprise 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #252052, #050514);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  width: 90%;
+  max-width: 430px;
+  padding: 35px 22px;
+  border: 1px solid #a855f7;
+  border-radius: 25px;
+  background: rgba(20, 15, 50, 0.9);
+  box-shadow: 0 0 35px #9333ea66;
+  position: relative;
+  z-index: 2;
+  animation: appear 1s;
+}
+
+h1 {
+  color: #ffdf80;
+  text-shadow: 0 0 15px #ff00cc;
+}
+
+.question {
+  font-size: 22px;
+  margin: 25px 0;
+  line-height: 1.5;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+  padding: 14px;
+  border: 1px solid #e879f9;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  background: linear-gradient(45deg, #7e22ce, #db2777);
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #f0abfc;
+}
+
+.hidden {
+  display: none;
+}
+
+.year {
+  font-size: clamp(65px, 15vw, 100px);
+  font-weight: bold;
+  background: linear-gradient(45deg, gold, #ff00cc, cyan);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: zoom 1.5s infinite alternate;
+}
+
+.wish {
+  color: #ffe6ff;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.emoji {
+  font-size: 45px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes zoom {
+  to { transform: scale(1.1); }
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+
+  <div id="step1">
+    <div class="emoji">🤔</div>
+    <h1>Hey You!</h1>
+    <div class="question">
+      Before I give you a special surprise...<br>
+      Are you ready? 👀
+    </div>
+    <button onclick="next(2)">YES! 😍</button>
+    <button onclick="next(2)">Of course! ❤️</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <div class="emoji">🥳</div>
+    <h1>One Question!</h1>
+    <div class="question">
+      How was your 2026?
+    </div>
+    <button onclick="next(3)">Amazing! ✨</button>
+    <button onclick="next(3)">Full of memories ❤️</button>
+    <button onclick="next(3)">A little crazy 😂</button>
+  </div>
+
+  <div id="step3" class="hidden">
+    <div class="emoji">💖</div>
+    <h1>Tell Me Something!</h1>
+    <div class="question">
+      What do you want most in 2027?
+    </div>
+    <button onclick="next(4)">Lots of Happiness 😊</button>
+    <button onclick="next(4)">Success & Money 💰</button>
+    <button onclick="next(4)">Love & Friendship 💕</button>
+    <button onclick="next(4)">All of these! 🥰</button>
+  </div>
+
+  <div id="step4" class="hidden">
+    <div class="emoji">🎁</div>
+    <h1>Wait a Second!</h1>
+    <div class="question">
+      I have a special message for you...<br>
+      Should I reveal it? 🤫
+    </div>
+    <button onclick="celebrate()">YES! SHOW ME! 🎉</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <div class="emoji">🎆🎉🎆</div>
+    <h1>HAPPY NEW YEAR</h1>
+    <div class="year">2027</div>
+
+    <div class="wish">
+      ✨ A brand new year, a brand new beginning! ✨
+      <br><br>
+      May your life be filled with endless happiness,
+      beautiful memories, true friendships and
+      unlimited success.
+      <br><br>
+      Forget the worries of yesterday.
+      Smile brighter, dream bigger and shine harder!
+      <br><br>
+      ❤️ You deserve all the beautiful things
+      this world has to offer! ❤️
+      <br><br>
+      <b>Have an unforgettable 2027! 🥳</b>
+    </div>
+
+    <div class="emoji">❤️🥂🎊❤️</div>
+
+    <button onclick="location.reload()">
+      Replay Surprise 🔄
+    </button>
+  </div>
+
+</div>
+
+<script>
+function next(number) {
+  document.querySelectorAll(".card > div").forEach(div => {
+    div.classList.add("hidden");
+  });
+
+  document.getElementById("step" + number)
+    .classList.remove("hidden");
+}
+
+function celebrate() {
+  document.querySelectorAll(".card > div").forEach(div => {
+    div.classList.add("hidden");
+  });
+
+  document.getElementById("final")
+    .classList.remove("hidden");
+
+  for(let i = 0; i < 12; i++) {
+    setTimeout(createFirework, i * 250);
+  }
+
+  setInterval(createFirework, 900);
+}
+
+// Fireworks animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.65;
+
+  for(let i = 0; i < 65; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 90,
+      color: ["#ffcc00","#ff00cc","#00ffff",
+              "#ffffff","#ff5555"][Math.floor(Math.random()*5)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.globalAlpha = p.life / 90;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    if(p.life <= 0) particles.splice(i, 1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
